@@ -1,0 +1,32 @@
+[
+  {
+    "event": {
+      "event_id": "GPS-003",
+      "event_type": "GPS",
+      "vehicle_id": "VEH-002",
+      "latitude": 17.4,
+      "longitude": 78.5,
+      "event_time": "2026-12-30T09:50:00Z",
+      "publish_time": "2026-12-30T11:37:28.132162+00:00",
+      "processing_time": "2026-12-30T11:37:28.132170+00:00"
+    },
+    "topic": "gps",
+    "reason": "BEYOND_ALLOWED_LATENESS",
+    "dead_letter_timestamp": "2026-12-30T11:37:28.132263+00:00"
+  },
+  {
+    "event": {
+      "event_id": "PAY-DLQ-DEMO",
+      "event_type": "PAYMENT",
+      "trip_id": "T-1003",
+      "amount": -50,
+      "payment_status": "FAILED",
+      "event_time": "2026-12-30T10:05:00Z",
+      "publish_time": "2026-12-30T11:37:28.133244+00:00",
+      "processing_time": "2026-12-30T11:37:28.133251+00:00"
+    },
+    "topic": "payment",
+    "reason": "INVALID_PAYMENT_AMOUNT",
+    "dead_letter_timestamp": "2026-12-30T11:37:28.133289+00:00"
+  }
+]

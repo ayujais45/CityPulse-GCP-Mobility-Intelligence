@@ -1,0 +1,18 @@
+[
+  {
+    "event_id": "PAY-001",
+    "event_type": "PAYMENT",
+    "trip_id": "T-1001",
+    "amount": 250,
+    "payment_status": "SUCCESS",
+    "event_time": "2026-12-30T10:01:00Z"
+  },
+  {
+    "event_id": "PAY-002",
+    "event_type": "PAYMENT",
+    "trip_id": "T-1002",
+    "amount": 300,
+    "payment_status": "SUCCESS",
+    "event_time": "2026-12-30T10:04:00Z"
+  }
+]

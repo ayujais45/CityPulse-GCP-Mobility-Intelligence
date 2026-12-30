@@ -64,7 +64,7 @@ The CityPulse architecture is organized into the following stages:
 | Ayushi Jaiswal | Missions C and D |
 | Chalamsetty Nivas Krishna | Missions E and F |
 | Duttala Navadeep Reddy | Mission G |
-| Yerraguntla Koushik  | Mandatory Failure-Injection and Recovery Drill and Advanced Extensions |
+| Yerraguntla Koushik | Mandatory Failure-Injection and Recovery Drill and Advanced Extensions |
 
 ## 6. Mission-wise Project Description
 
@@ -341,3 +341,56 @@ CityPulse demonstrates a structured approach to mobility data engineering by com
 The project establishes a foundation for transforming mobility data into reliable analytical information and provides a path toward a fully integrated Google Cloud-based mobility intelligence platform.
 
 ---
+
+# Mission A - Cloud Storage Landing
+
+## Storage Organization
+
+Storage is organized by layer, source, ingestion date, and batch ID.
+
+Structure:
+
+```text
+storage/{layer}/{source}/ingestion_date={date}/batch_id={batch_id}/
+```
+
+## Layers
+
+- Raw: Preserves original incoming events.
+- Quarantine: Stores invalid events with reason codes.
+- Curated: Stores validated events for downstream processing.
+
+## Data Integrity and Metadata
+
+- Object identity is recorded in the ingestion manifest.
+- SHA-256 checksums are generated for incoming objects.
+- Ingestion timestamps and processing states are recorded.
+- Manifest records include batch ID, ingestion date, and reason codes.
+
+## Data Contracts
+
+- GPS contract schema version: 1.0
+- Trip contract schema version: 1.0
+- GPS coordinates, speed, and heading use accepted ranges.
+- Trip events use supported trip status values.
+- Invalid events are quarantined.
+
+## Retention Policy
+
+- Raw data retention: 90 days.
+- Quarantine data retention: 30 days.
+- Curated data retention: 365 days.
+
+## Versioning
+
+Object versioning is planned to protect against accidental overwrite or deletion.
+
+## Lifecycle Decisions
+
+- Raw objects: Transition to Nearline storage after 30 days.
+- Quarantine objects: Delete after 30 days.
+- Curated objects: Delete after 365 days.
+
+## Deployment Note
+
+This mission was implemented as a local storage simulation. Cloud storage lifecycle and versioning settings are documented design decisions and were not deployed to an actual GCP bucket.

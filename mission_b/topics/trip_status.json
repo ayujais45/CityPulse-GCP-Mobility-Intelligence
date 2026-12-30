@@ -1,0 +1,23 @@
+[
+  {
+    "event_id": "TRIP-001",
+    "event_type": "TRIP_STATUS",
+    "trip_id": "T-1001",
+    "trip_status": "STARTED",
+    "event_time": "2026-12-30T10:00:00Z"
+  },
+  {
+    "event_id": "TRIP-002",
+    "event_type": "TRIP_STATUS",
+    "trip_id": "T-1002",
+    "trip_status": "COMPLETED",
+    "event_time": "2026-12-30T10:02:00Z"
+  },
+  {
+    "event_id": "TRIP-001",
+    "event_type": "TRIP_STATUS",
+    "trip_id": "T-1001",
+    "trip_status": "STARTED",
+    "event_time": "2026-12-30T10:00:00Z"
+  }
+]

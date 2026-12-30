@@ -1,0 +1,36 @@
+
+[
+  {
+    "event_id": "TRIP-EVT-001",
+    "event_type": "TRIP",
+    "trip_id": "TRIP-001",
+    "rider_id": "RIDER-001",
+    "driver_id": "DRIVER-001",
+    "vehicle_id": "VEH-001",
+    "event_time": "2026-12-30T09:00:00Z",
+    "trip_status": "BOOKED",
+    "schema_version": "1.0"
+  },
+  {
+    "event_id": "TRIP-EVT-002",
+    "event_type": "TRIP",
+    "trip_id": "TRIP-001",
+    "rider_id": "RIDER-001",
+    "driver_id": "DRIVER-001",
+    "vehicle_id": "VEH-001",
+    "event_time": "2026-12-30T09:05:00Z",
+    "trip_status": "STARTED",
+    "schema_version": "1.0"
+  },
+  {
+    "event_id": "TRIP-EVT-003",
+    "event_type": "TRIP",
+    "trip_id": "TRIP-002",
+    "rider_id": "RIDER-002",
+    "driver_id": "DRIVER-002",
+    "vehicle_id": "VEH-002",
+    "event_time": "2026-12-30T09:10:00Z",
+    "trip_status": "INVALID_STATUS",
+    "schema_version": "1.0"
+  }
+]

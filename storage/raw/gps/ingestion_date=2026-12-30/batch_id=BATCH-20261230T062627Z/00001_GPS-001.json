@@ -1,0 +1,12 @@
+{
+  "event_id": "GPS-001",
+  "trip_id": "TRIP-001",
+  "vehicle_id": "VEH-001",
+  "event_time": "2026-12-30T09:00:00Z",
+  "latitude": 17.385,
+  "longitude": 78.4867,
+  "speed_kmph": 45.5,
+  "heading": 180,
+  "device_id": "DEV-001",
+  "schema_version": "1.0"
+}

@@ -1,0 +1,60 @@
+[
+  {
+    "event_id": "TRIP-001",
+    "event_type": "TRIP_STATUS",
+    "trip_id": "T-1001",
+    "trip_status": "STARTED",
+    "event_time": "2026-12-30T10:00:00Z",
+    "publish_time": "2026-12-30T11:37:28.130516+00:00",
+    "processing_time": "2026-12-30T11:37:28.130554+00:00"
+  },
+  {
+    "event_id": "TRIP-002",
+    "event_type": "TRIP_STATUS",
+    "trip_id": "T-1002",
+    "trip_status": "COMPLETED",
+    "event_time": "2026-12-30T10:02:00Z",
+    "publish_time": "2026-12-30T11:37:28.130677+00:00",
+    "processing_time": "2026-12-30T11:37:28.130685+00:00"
+  },
+  {
+    "event_id": "GPS-001",
+    "event_type": "GPS",
+    "vehicle_id": "VEH-001",
+    "latitude": 17.385,
+    "longitude": 78.486,
+    "event_time": "2026-12-30T10:00:00Z",
+    "publish_time": "2026-12-30T11:37:28.131626+00:00",
+    "processing_time": "2026-12-30T11:37:28.131641+00:00"
+  },
+  {
+    "event_id": "GPS-002",
+    "event_type": "GPS",
+    "vehicle_id": "VEH-001",
+    "latitude": 17.39,
+    "longitude": 78.49,
+    "event_time": "2026-12-30T10:03:00Z",
+    "publish_time": "2026-12-30T11:37:28.131951+00:00",
+    "processing_time": "2026-12-30T11:37:28.131961+00:00"
+  },
+  {
+    "event_id": "PAY-001",
+    "event_type": "PAYMENT",
+    "trip_id": "T-1001",
+    "amount": 250,
+    "payment_status": "SUCCESS",
+    "event_time": "2026-12-30T10:01:00Z",
+    "publish_time": "2026-12-30T11:37:28.132940+00:00",
+    "processing_time": "2026-12-30T11:37:28.132949+00:00"
+  },
+  {
+    "event_id": "PAY-002",
+    "event_type": "PAYMENT",
+    "trip_id": "T-1002",
+    "amount": 300,
+    "payment_status": "SUCCESS",
+    "event_time": "2026-12-30T10:04:00Z",
+    "publish_time": "2026-12-30T11:37:28.133154+00:00",
+    "processing_time": "2026-12-30T11:37:28.133174+00:00"
+  }
+]

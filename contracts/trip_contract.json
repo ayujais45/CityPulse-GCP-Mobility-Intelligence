@@ -1,0 +1,24 @@
+
+{
+  "schema_version": "1.0",
+  "event_type": "TRIP",
+  "required_fields": {
+    "event_id": "string",
+    "trip_id": "string",
+    "rider_id": "string",
+    "driver_id": "string",
+    "vehicle_id": "string",
+    "event_time": "string",
+    "trip_status": "string"
+  },
+  "accepted_values": {
+    "trip_status": [
+      "BOOKED",
+      "DRIVER_ASSIGNED",
+      "ARRIVED",
+      "STARTED",
+      "COMPLETED",
+      "CANCELLED"
+    ]
+  }
+}

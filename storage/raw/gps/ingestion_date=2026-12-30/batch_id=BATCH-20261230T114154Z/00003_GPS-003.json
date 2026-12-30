@@ -1,0 +1,11 @@
+{
+  "event_id": "GPS-003",
+  "event_type": "GPS",
+  "vehicle_id": "VEH-003",
+  "event_time": "2026-12-30T08:10:00+05:30",
+  "latitude": 95,
+  "longitude": 78.6,
+  "speed": 70,
+  "heading": 270,
+  "schema_version": "1.0"
+}

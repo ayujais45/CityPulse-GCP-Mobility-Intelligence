@@ -1,0 +1,16 @@
+{
+  "event": {
+    "event_id": "TRIP-EVT-001",
+    "trip_id": "TRIP-001",
+    "rider_id": "RIDER-001",
+    "driver_id": "DRIVER-001",
+    "vehicle_id": "VEH-001",
+    "event_time": "2026-12-30T09:00:00Z",
+    "trip_status": "BOOKED",
+    "schema_version": "1.0"
+  },
+  "reason_codes": [
+    "UNSUPPORTED_EVENT_TYPE"
+  ],
+  "quarantined_timestamp": "2026-12-30T06:29:05.824603+00:00"
+}

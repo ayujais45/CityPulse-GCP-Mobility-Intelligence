@@ -1,0 +1,19 @@
+{
+  "event": {
+    "event_id": "GPS-003",
+    "trip_id": "TRIP-003",
+    "vehicle_id": "VEH-003",
+    "event_time": "2026-12-30T09:02:00Z",
+    "latitude": 95.0,
+    "longitude": 78.4867,
+    "speed_kmph": 45.0,
+    "heading": 180,
+    "device_id": "DEV-003",
+    "schema_version": "1.0"
+  },
+  "reason_codes": [
+    "UNSUPPORTED_EVENT_TYPE",
+    "INVALID_LATITUDE"
+  ],
+  "quarantined_timestamp": "2026-12-30T06:26:27.626591+00:00"
+}

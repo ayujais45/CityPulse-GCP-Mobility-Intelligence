@@ -1,0 +1,22 @@
+{
+  "event": {
+    "event_id": "GPS-001",
+    "event_type": "GPS",
+    "vehicle_id": "VEH-001",
+    "event_time": "2026-12-30T08:00:00+05:30",
+    "latitude": 17.385,
+    "longitude": 78.4867,
+    "speed": 60,
+    "heading": 180,
+    "schema_version": "1.0"
+  },
+  "reason_codes": [
+    "MISSING_TRIP_ID",
+    "MISSING_SPEED_KMPH",
+    "MISSING_DEVICE_ID",
+    "INVALID_TRIP_ID",
+    "INVALID_DEVICE_ID",
+    "INVALID_SPEED_KMPH_TYPE"
+  ],
+  "quarantined_timestamp": "2026-12-30T06:27:51.500022+00:00"
+}

@@ -1,0 +1,36 @@
+
+[
+  {
+    "event_id": "GPS-001",
+    "event_type": "GPS",
+    "vehicle_id": "VEH-001",
+    "event_time": "2026-12-30T08:00:00+05:30",
+    "latitude": 17.385,
+    "longitude": 78.4867,
+    "speed": 60,
+    "heading": 180,
+    "schema_version": "1.0"
+  },
+  {
+    "event_id": "GPS-002",
+    "event_type": "GPS",
+    "vehicle_id": "VEH-002",
+    "event_time": "2026-12-30T08:05:00+05:30",
+    "latitude": 17.45,
+    "longitude": 78.5,
+    "speed": 45,
+    "heading": 90,
+    "schema_version": "1.0"
+  },
+  {
+    "event_id": "GPS-003",
+    "event_type": "GPS",
+    "vehicle_id": "VEH-003",
+    "event_time": "2026-12-30T08:10:00+05:30",
+    "latitude": 95,
+    "longitude": 78.6,
+    "speed": 70,
+    "heading": 270,
+    "schema_version": "1.0"
+  }
+]
