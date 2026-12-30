@@ -1,3 +1,5 @@
+# CityPulse – GCP Mobility Intelligence Platform
+### Real-Time Mobility Intelligence and BigQuery Analytics
 
 ## 1. Project Overview
 
@@ -8,6 +10,8 @@ The platform focuses on collecting, organizing, processing, validating, and anal
 The project follows a data engineering architecture that uses Google Cloud technologies as its proposed cloud platform, together with Python, SQL, and a local DuckDB environment for development and validation.
 
 The overall objective is to demonstrate how mobility data can be transformed into reliable datasets that support trip monitoring, lifecycle analysis, operational reporting, and data-driven decision-making.
+
+The project is developed as part of the **Day 09 – GCP Data Engineering Hackathon**.
 
 ## 2. Project Objectives
 
