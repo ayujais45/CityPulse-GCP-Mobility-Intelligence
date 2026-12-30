@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.log
+.idea/
+.vscode/
+spark-warehouse/
+.metastore_db/
+.DS_Store
