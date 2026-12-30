@@ -1,325 +1,339 @@
-# CityPulse – GCP Mobility Intelligence Platform
-
-## Real-Time Mobility Intelligence and BigQuery Analytics
 
 ## 1. Project Overview
 
-CityPulse is a mobility intelligence and data engineering platform designed to process large-scale transportation data and generate meaningful mobility analytics.
+CityPulse is a mobility data engineering and analytics project designed to process transportation-related data and transform it into meaningful operational insights.
 
-The platform focuses on processing trip records, GPS events, streaming mobility events, payment transactions, vehicle information, and driver information.
+The platform focuses on collecting, organizing, processing, validating, and analysing mobility information from multiple sources, including trip records, GPS events, drivers, vehicles, payments, and service incidents.
 
-It follows a layered data engineering architecture consisting of Raw, Refined, and Mart layers, with data validation, lifecycle reconstruction, analytics, auditing, governance, and failure-recovery capabilities.
+The project follows a data engineering architecture that uses Google Cloud technologies as its proposed cloud platform, together with Python, SQL, and a local DuckDB environment for development and validation.
 
-The project is developed as part of the **Day 09 – GCP Data Engineering Hackathon**.
+The overall objective is to demonstrate how mobility data can be transformed into reliable datasets that support trip monitoring, lifecycle analysis, operational reporting, and data-driven decision-making.
 
 ## 2. Project Objectives
 
-- Build a structured mobility data ingestion pipeline.
-- Process streaming mobility events.
-- Implement data contracts and data quality checks.
-- Design a BigQuery analytical warehouse.
-- Reconstruct trip lifecycles from event records.
-- Implement payment reconciliation.
-- Generate mobility and operational analytics.
-- Apply data governance and access-control principles.
-- Test failure recovery and pipeline reliability.
+- Design a scalable mobility data engineering architecture.
+- Organize incoming mobility data from multiple sources.
+- Support event-based data ingestion and streaming workflows.
+- Develop structured raw, refined, and analytical data layers.
+- Process and reconstruct trip lifecycle information.
+- Handle data quality issues and validate records.
+- Prepare warehouse queries and incremental processing logic.
+- Generate meaningful mobility analytics.
+- Perform failure-injection and recovery testing.
+- Maintain documentation and reproducible project code.
 
-## 3. Technology Stack
+## 3. Technologies and Tools
 
 | Technology | Purpose |
 |---|---|
-| Python | Data engineering and processing |
-| Google Cloud Storage | Cloud data landing and storage |
-| Google Cloud Pub/Sub | Event streaming |
-| Google BigQuery | Cloud data warehouse and analytics |
-| DuckDB | Local analytical warehouse and development |
+| Python | Data processing, lifecycle reconstruction, validation |
+| SQL | Warehouse queries, transformations, and analytics |
+| DuckDB | Local analytical warehouse and validation |
+| Google Cloud Storage | Proposed cloud data storage |
+| Google Cloud Pub/Sub | Proposed event ingestion and streaming |
+| Google BigQuery | Target cloud data warehouse and analytics |
 | Pandas | Data manipulation |
-| SQL | Transformations, validation, and analytics |
-| PyArrow | Columnar data processing and Parquet support |
+| PyArrow | Columnar data processing support |
+| Pytest | Automated testing |
 | Git and GitHub | Version control and collaboration |
+| Visual Studio Code | Development environment |
 
-**Implementation note:** The current local warehouse uses DuckDB. BigQuery SQL files provide cloud deployment templates. Actual GCP deployment should only be considered complete after execution and verification in the Google Cloud project.
+## 4. Proposed System Architecture
 
-## 4. Project Architecture
+The CityPulse architecture is organized into the following stages:
 
-The platform follows a layered data processing architecture.
+1. **Data Sources:** Mobility datasets such as trips, GPS events, drivers, vehicles, payments, and service incidents.
+2. **Data Ingestion:** Cloud Storage and Pub/Sub are the planned components for receiving and organizing batch and event data.
+3. **Raw Data Layer:** Stores incoming source data.
+4. **Refined Data Layer:** Cleans, standardizes, validates, and transforms records.
+5. **Analytics and Warehouse Layer:** Organizes processed data for analytical queries and reporting.
+6. **Business Analytics:** Generates trip lifecycle, cancellation, duration, and mobility insights.
+7. **Validation and Recovery:** Checks data consistency and supports reliability testing.
 
-```text
-                 CITYPULSE MOBILITY PLATFORM
-                            |
-                            v
-                 DATA INGESTION LAYER
-                  Cloud Storage / Pub/Sub
-                            |
-                            v
-                    RAW DATA LAYER
-                 Source mobility events
-                            |
-                            v
-                  REFINED DATA LAYER
-              Cleaning / Validation / Dedup
-                            |
-                            v
-                  PROCESSING LAYER
-             Lifecycle / Payment / CDC logic
-                            |
-                            v
-                    MART DATA LAYER
-              Analytics-ready business data
-                            |
-                            v
-                  BIGQUERY ANALYTICS
-             Mobility and operational insights
-                            |
-                            v
-                 GOVERNANCE AND AUDIT
-              Monitoring / IAM / Recovery
-```
+**Note:** The repository includes a local DuckDB implementation and BigQuery SQL preparation. Actual deployment and execution of the complete Google Cloud architecture must be verified separately.
 
-## 5. Project Missions and Responsibilities
+## 5. Team Members and Mission Allocation
 
-| Mission | Description | Assigned Member |
-|---|---|---|
-| Mission A | Cloud Storage Landing and Data Contracts | Jangam Pallavi |
-| Mission B | Pub/Sub Streaming and Event-Time Processing | Jangam Pallavi |
-| Mission C | BigQuery Warehouse Design | Ayushi Jaiswal |
-| Mission D | Event and Trip Lifecycle Processing | Ayushi Jaiswal |
-| Mission E | Payment Reconciliation and Data Quality | Chalamsetty Nivas Krishna |
-| Mission F | BigQuery Analytics | Chalamsetty Nivas Krishna |
-| Mission G | Data Governance, IAM, and Cost Management | Duttala Navadeep Reddy |
+| Team Member | Assigned Responsibility |
+|---|---|
+| Jangam Pallavi | Missions A and B |
+| Ayushi Jaiswal | Missions C and D |
+| Chalamsetty Nivas Krishna | Missions E and F |
+| Duttala Navadeep Reddy | Mission G |
+| Yerraguntla Koushik  | Mandatory Failure-Injection and Recovery Drill and Advanced Extensions |
 
-### Additional responsibilities
+## 6. Mission-wise Project Description
 
-Koushik is responsible for:
-- Mandatory failure-injection and recovery drill.
-- Advanced technical extensions.
+### Mission A – Data Ingestion and Data Contracts
 
-## 6. Data Architecture
+Focuses on the initial data ingestion component and organizing incoming mobility data according to defined data requirements and contracts.
 
-### Raw Layer
+### Mission B – Event Streaming
 
-Stores incoming source data before transformation.
+Focuses on the event-streaming component, including the handling of mobility events and event-time processing.
 
-Expected datasets include:
-- Trips
-- GPS events
-- Payments
-- Vehicles
-- Drivers
-- Service incidents
-- Streaming events
+### Mission C – Data Warehouse Design and Processing
 
-### Refined Layer
+Focuses on:
 
-Contains cleaned, validated, deduplicated, and standardized records.
+- Designing raw, refined, and analytical data layers.
+- Setting up the local analytical warehouse.
+- Loading mobility datasets.
+- Processing and standardizing source records.
+- Preparing BigQuery warehouse SQL.
+- Designing incremental MERGE operations.
+- Maintaining processing and audit information.
 
-### Mart Layer
+### Mission D – Trip Lifecycle Processing and Analytics
 
-Contains analytics-ready datasets, including:
-- Trip lifecycle
-- Zone demand
-- Vehicle utilisation
-- Payment reconciliation outputs
-- Mobility analytics
+Focuses on:
 
-### Audit Layer
+- Reconstructing trip lifecycle information.
+- Processing trip events.
+- Identifying completed and cancelled trips.
+- Validating lifecycle consistency.
+- Generating trip analytics.
+- Performing automated validation tests.
+- Verifying final warehouse results.
 
-Maintains processing information, rejected records, and execution history.
+### Mission E – Assigned Data Engineering Component
 
-## 7. Mission C – BigQuery Warehouse Design
+Covers the data engineering responsibilities allocated to the team member, contributing to the overall mobility intelligence pipeline.
 
-Mission C focuses on designing the analytical warehouse structure.
+### Mission F – Assigned Data Engineering Component
 
-Key activities:
-- Warehouse database initialization.
-- Raw, refined, mart, and audit schemas.
-- Synthetic mobility data generation.
-- Raw data loading.
-- Refined data processing.
-- Data deduplication and validation.
-- BigQuery partitioning and clustering design.
-- Incremental MERGE SQL templates.
+Covers the additional assigned processing and integration responsibilities within the overall project.
 
-The local implementation uses DuckDB for warehouse development and verification.
+### Mission G – Assigned Platform Component
 
-## 8. Mission D – Event and Trip Lifecycle Processing
+Contributes the assigned platform functionality and integration required by the overall project.
 
-Mission D reconstructs trip lifecycles from mobility event records.
+### Mandatory Failure-Injection and Recovery Drill
 
-Implemented capabilities:
-- Event ordering and grouping.
-- Trip lifecycle reconstruction.
-- Completed and cancelled trip identification.
-- Cancellation-stage analysis.
-- Trip duration calculation.
-- Pickup waiting-time calculation.
-- Rejected-event auditing.
-- Lifecycle analytics.
-- Automated validation tests.
+Focuses on testing system reliability by introducing controlled failures, observing system behaviour, and evaluating recovery procedures. Advanced extensions are also part of this responsibility.
 
-### Mission D processing results
+## 7. Dataset Description
 
-| Metric | Result |
-|---|---:|
-| Source events | 118,943 |
-| Unique trips | 25,000 |
-| Valid trips | 25,000 |
-| Invalid trips | 0 |
-| Completed trips | 21,952 |
-| Cancelled trips | 3,048 |
-| Rejected events | 0 |
-| Automated tests passed | 9/9 |
+The project includes the following source datasets:
 
-Average trip duration: **34.83 minutes**
+| Dataset | Description |
+|---|---|
+| trips.csv | Mobility trip records |
+| gps_events.json | GPS location events |
+| payments.csv | Trip payment information |
+| drivers.csv | Driver information |
+| vehicles.csv | Vehicle information |
+| service_incidents.csv | Service incident records |
+| stream_events.json | Trip-related event records |
 
-Average pickup wait: **14.53 minutes**
+The datasets are maintained under the `data/raw/` directory.
 
-## 9. Repository Structure
+## 8. Repository Structure
 
 ```text
 CityPulse-GCP-Mobility-Intelligence/
 │
-├── contracts/
-│
 ├── data/
 │   ├── raw/
-│   ├── quarantine/
-│   ├── refined/
-│   └── mart/
+│   │   ├── drivers.csv
+│   │   ├── gps_events.json
+│   │   ├── payments.csv
+│   │   ├── service_incidents.csv
+│   │   ├── stream_events.json
+│   │   ├── trips.csv
+│   │   └── vehicles.csv
+│   │
+│   └── CityPulse_Warehouse.duckdb
 │
 ├── docs/
+│   ├── Mission_C_Warehouse_Design.md
+│   ├── Mission_D_Lifecycle_Processing.md
+│   ├── CityPulse_Architecture.md
+│   └── CityPulse_Testing_Report.md
 │
 ├── screenshots/
+│   └── Mission C and Mission D implementation screenshots
 │
 ├── sql/
 │   ├── raw/
+│   │   └── bigquery_warehouse_design.sql
 │   ├── refined/
+│   │   └── incremental_merge.sql
 │   └── marts/
+│       └── trip_lifecycle_analytics.sql
 │
 ├── src/
-│   ├── ingestion/
-│   ├── processing/
 │   ├── warehouse/
-│   ├── lifecycle/
-│   ├── reconciliation/
-│   └── analytics/
+│   │   ├── warehouse_setup.py
+│   │   ├── generate_and_load.py
+│   │   └── refined_processing.py
+│   │
+│   └── lifecycle/
+│       ├── trip_lifecycle_processor.py
+│       ├── lifecycle_analytics.py
+│       ├── lifecycle_validation_tests.py
+│       └── final_warehouse_verification.py
 │
-├── tests/
-│   ├── failure_injection/
-│   └── validation/
-│
+├── .gitignore
 ├── README.md
-├── requirements.txt
-└── .gitignore
+└── requirements.txt
 ```
 
-## 10. Local Setup
+*The repository structure may expand as the remaining team missions are integrated.*
+
+## 9. Local Environment Setup
 
 ### Prerequisites
 
-- Python 3.13 or a compatible Python 3 version.
-- Git.
-- Visual Studio Code.
-- Google Cloud account for actual cloud deployment.
-- Access to the required GCP project and services for cloud execution.
+- Python 3.10 or later
+- Visual Studio Code
+- Git
+- Required Python packages
 
-### Clone the repository
+### Step 1 – Clone the Repository
 
 ```bash
 git clone https://github.com/ayujais45/CityPulse-GCP-Mobility-Intelligence.git
+```
+
+### Step 2 – Open the Project Directory
+
+```bash
 cd CityPulse-GCP-Mobility-Intelligence
 ```
 
-### Create a virtual environment
+### Step 3 – Install Dependencies
 
 ```bash
-python -m venv venv
+python -m pip install -r requirements.txt
 ```
 
-Activate it on Windows:
-
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-### Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-## 11. Mission D Execution
-
-Run the local lifecycle processing scripts from the project root.
+### Step 4 – Run the Implemented Warehouse Components
 
 ```bash
 python src/warehouse/warehouse_setup.py
 python src/warehouse/generate_and_load.py
 python src/warehouse/refined_processing.py
+```
+
+### Step 5 – Run Trip Lifecycle Processing
+
+```bash
 python src/lifecycle/trip_lifecycle_processor.py
+```
+
+### Step 6 – Run Lifecycle Analytics
+
+```bash
 python src/lifecycle/lifecycle_analytics.py
-python src/lifecycle/lifecycle_validation_tests.py
+```
+
+### Step 7 – Run Automated Validation
+
+```bash
+python -m pytest src/lifecycle/lifecycle_validation_tests.py -v
+```
+
+### Step 8 – Verify the Final Warehouse
+
+```bash
 python src/lifecycle/final_warehouse_verification.py
 ```
 
-The warehouse setup and data-generation steps initialize the local database. If the database and source data already exist, do not rerun initialization or generation unnecessarily.
+## 10. Verified Implementation Results
 
-## 12. Testing and Validation
+The following results were obtained from the local Missions C and D implementation.
 
-The platform includes validation activities across data ingestion, processing, lifecycle reconstruction, analytics, and recovery.
+### Mission C – Warehouse Processing
 
-Mission D automated tests cover:
-- Source and lifecycle record consistency.
+| Metric | Result |
+|---|---:|
+| Total raw records loaded | 221,443 |
+| Trip records | 25,000 |
+| Vehicle records | 500 |
+| Driver records | 1,000 |
+| Payment records | 25,000 |
+| Service incident records | 1,000 |
+| GPS events | 50,000 |
+| Stream events | 118,943 |
+| Rejected trip records | 0 |
+
+### Mission D – Lifecycle Processing
+
+| Metric | Result |
+|---|---:|
+| Source trips | 25,000 |
+| Lifecycle records | 25,000 |
+| Completed trips | 21,952 |
+| Cancelled trips | 3,048 |
+| Invalid lifecycle records | 0 |
+| Rejected events | 0 |
+| Average trip duration | 34.83 minutes |
+| Average pickup wait | 14.53 minutes |
+
+### Automated Testing
+
+- 9 automated lifecycle validation tests executed.
+- 9 tests passed.
+- 0 tests failed.
+- Final warehouse verification passed.
+- Lifecycle records reconciled with source trip records.
+
+These figures represent the verified local implementation, not a completed end-to-end GCP deployment.
+
+## 11. Data Quality and Validation
+
+The implemented validation process checks:
+
+- Source and lifecycle record counts.
 - Duplicate trip identifiers.
 - Missing trip identifiers.
-- Valid lifecycle statuses.
-- Completed-trip performance metrics.
-- Cancellation-stage validation.
+- Supported final trip statuses.
+- Completed-trip consistency.
+- Cancelled-trip consistency.
 - Lifecycle validity flags.
-- Analytics table availability.
-- Completed and cancelled trip reconciliation.
+- Analytics table population.
+- Reconciliation of completed and cancelled trips.
 
-Latest Mission D result: **9 passed, 0 failed**.
+The automated test suite confirms that the implemented lifecycle data passes all nine validation checks.
 
-## 13. Cloud Deployment Considerations
+## 12. Documentation and Deliverables
 
-For deployment to Google Cloud:
+The repository includes:
 
-1. Configure the GCP project and required IAM permissions.
-2. Create the required Cloud Storage buckets.
-3. Configure Pub/Sub topics and subscriptions.
-4. Create BigQuery datasets and tables.
-5. Apply the SQL transformation and MERGE templates.
-6. Configure monitoring, auditing, and recovery.
-7. Execute cloud validation and integration tests.
+- Overall project README.
+- Mission C warehouse design documentation.
+- Mission D lifecycle processing documentation.
+- Architecture documentation.
+- Testing report.
+- Python implementation files.
+- SQL scripts.
+- Raw mobility datasets.
+- Implementation screenshots.
+- Python dependency requirements.
 
-BigQuery SQL templates require the placeholder `YOUR_GCP_PROJECT_ID` to be replaced with the actual project ID. Dataset and table schemas must be verified before execution.
+## 13. Current Project Status
 
-## 14. Expected Project Outcomes
+The repository contains the local warehouse and lifecycle implementation for Missions C and D, along with prepared BigQuery SQL and project documentation.
 
-- Structured mobility data ingestion.
-- Reliable streaming event processing.
-- Validated and deduplicated data.
-- Reconstructed trip lifecycles.
-- Payment reconciliation.
-- Mobility and operational analytics.
-- Governed cloud data access.
-- Failure recovery and audit capabilities.
+The remaining team missions and the failure-injection activity are part of the overall project allocation. Their implementation and integration should be confirmed through the corresponding team deliverables.
 
-## 15. Current Implementation Status
+The complete cloud architecture is a target design; live GCP deployment and end-to-end cloud execution are not claimed as verified by this repository.
 
-Mission C and Mission D have completed their local DuckDB implementation and verification activities.
+## 14. Future Enhancements
 
-The remaining missions are handled by their assigned team members. Final project integration, cross-mission testing, and actual GCP deployment must be verified separately.
+- Complete integration of all team missions.
+- Deploy the ingestion and streaming components on Google Cloud.
+- Execute warehouse transformations in BigQuery.
+- Integrate automated cloud data quality monitoring.
+- Improve failure recovery and retry mechanisms.
+- Develop mobility dashboards and real-time operational reports.
+- Expand analytics for demand forecasting and vehicle utilization.
 
-## 16. Conclusion
+## 15. Conclusion
 
-CityPulse demonstrates an end-to-end mobility data engineering approach combining ingestion, event processing, warehouse design, lifecycle reconstruction, analytics, governance, and recovery.
+CityPulse demonstrates a structured approach to mobility data engineering by combining data ingestion concepts, warehouse design, data processing, trip lifecycle reconstruction, analytics, and validation.
 
-The platform is designed to transform raw mobility events into reliable, validated, and analytics-ready information that can support transportation and operational decision-making.
+The project establishes a foundation for transforming mobility data into reliable analytical information and provides a path toward a fully integrated Google Cloud-based mobility intelligence platform.
 
 ---
-
-**Project:** CityPulse – GCP Mobility Intelligence Platform  
-**Hackathon:** Day 09 – GCP Data Engineering  
-**Repository:** https://github.com/ayujais45/CityPulse-GCP-Mobility-Intelligence
