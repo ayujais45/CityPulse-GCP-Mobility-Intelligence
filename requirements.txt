@@ -1,0 +1,31 @@
+# ============================================================
+# CITYPULSE - GCP MOBILITY INTELLIGENCE PLATFORM
+# Project-wide Python dependencies
+# ============================================================
+
+# Local analytical warehouse
+duckdb>=1.2.0
+
+# Data processing and manipulation
+pandas>=2.2.2
+pyarrow>=18.0.0
+
+# Google Cloud Storage - data landing
+google-cloud-storage>=2.18.0
+
+# Google Cloud Pub/Sub - streaming events
+google-cloud-pubsub>=2.25.0
+
+# Google BigQuery - warehouse and analytics
+google-cloud-bigquery>=3.25.0
+google-cloud-bigquery-storage>=2.27.0
+
+# Google Cloud authentication
+google-auth>=2.35.0
+
+# Automated testing
+pytest>=8.3.0
+
+# ============================================================
+# END OF PROJECT DEPENDENCIES
+# ============================================================

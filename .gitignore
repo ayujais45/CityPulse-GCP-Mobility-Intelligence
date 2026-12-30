@@ -9,3 +9,6 @@ venv/
 spark-warehouse/
 .metastore_db/
 .DS_Store
+# Local DuckDB warehouse files
+*.duckdb
+*.duckdb.wal
